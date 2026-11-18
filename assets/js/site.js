@@ -9,8 +9,17 @@
   var allMechanisms = data.mechanisms || [];
 
   function mechanismsOf(season) {
-    return allMechanisms.filter(function (mech) {
+    var list = allMechanisms.filter(function (mech) {
       return (mech.seasons || []).indexOf(season.id) !== -1;
+    });
+    var order = season.mechanismOrder;
+    if (!order || !order.length) return list;
+    var rank = {};
+    order.forEach(function (id, index) { rank[id] = index; });
+    return list.slice().sort(function (a, b) {
+      var ra = rank[a.id] === undefined ? order.length : rank[a.id];
+      var rb = rank[b.id] === undefined ? order.length : rank[b.id];
+      return ra - rb;
     });
   }
 
@@ -23,8 +32,15 @@
       .replace(/'/g, '&#39;');
   }
 
+  /* 标记为 hidden 的条目是规则说明等非题图，不计入题量也不在前端显示。 */
+  function visiblePuzzles(season) {
+    return (season.puzzles || []).filter(function (puzzle) {
+      return !puzzle.hidden;
+    });
+  }
+
   function countPuzzles(season) {
-    return (season.puzzles || []).length;
+    return visiblePuzzles(season).length;
   }
 
   function groupPuzzles(puzzles) {
@@ -168,7 +184,7 @@
       return '<li><span class="k">' + esc(fact.k) + '</span><span class="v">' + esc(fact.v) + '</span></li>';
     });
     chips.push(
-      '<li><span class="k">题目数量</span><span class="v">' + season.puzzles.length + ' 题</span></li>'
+      '<li><span class="k">题目数量</span><span class="v">' + countPuzzles(season) + ' 题</span></li>'
     );
     facts.innerHTML = chips.join('');
   }
@@ -235,7 +251,7 @@
 
   var puzzleWrap = document.getElementById('puzzle-groups');
   if (puzzleWrap) {
-    var puzzleGroups = groupPuzzles(season.puzzles);
+    var puzzleGroups = groupPuzzles(visiblePuzzles(season));
     var highlightIds = highlightedPuzzles(season);
 
     puzzleWrap.innerHTML = puzzleGroups.map(function (group) {

@@ -41,7 +41,7 @@ window.WC_DATA = {
         '题目中不会出现超过一个圆环。'
       ],
       related: ['dot'],
-      seasons: ['wc1', 'wc2']
+      seasons: ['wc1', 'wc2', 'wc6']
     },
     {
       id: 'dot',
@@ -55,7 +55,7 @@ window.WC_DATA = {
         '在圆环之后结算，均变成圆环复制的符号（保留自己的颜色）。'
       ],
       related: ['ring'],
-      seasons: ['wc1', 'wc2']
+      seasons: ['wc1', 'wc2', 'wc6']
     },
     {
       id: 'resist',
@@ -68,7 +68,7 @@ window.WC_DATA = {
         '空心抗体为反抗体，它可以且必须消除自己所在区域外的一个错误符号。'
       ],
       related: [],
-      seasons: ['wc2']
+      seasons: ['wc2', 'wc6']
     },
     {
       id: 'num',
@@ -81,7 +81,7 @@ window.WC_DATA = {
         '带圆圈的数字为数方，数字表示所在区域的面积，同区域的多个数方数字会叠加。'
       ],
       related: [],
-      seasons: ['wc2']
+      seasons: ['wc2', 'wc6']
     },
     {
       id: 'flip',
@@ -91,10 +91,14 @@ window.WC_DATA = {
       note: '第2届见联会原创机制，以赛中阅读文本形式给出，仅在题目说明时使用',
       tagline: '绿色的俄方不能旋转，但可至多翻转一次',
       rule: [
-        '定义绿色的俄方为翻转俄方，它不能旋转，但可以进行至多一次水平或竖直翻转。'
+        '翻转俄方不能旋转，但可以进行至多一次水平或竖直翻转。'
+      ],
+      extras: [
+        { season: 'wc2', text: '当题目说明时以绿色俄方呈现。' },
+        { season: 'wc6', text: '翻转俄方的左下角将带有“II”标记。' }
       ],
       related: [],
-      seasons: ['wc2']
+      seasons: ['wc2', 'wc6']
     },
     {
       id: 'climit',
@@ -106,8 +110,11 @@ window.WC_DATA = {
       rule: [
         '题目为双线对称且两条线的颜色分别为浅蓝和黄，题目中的浅蓝/黄色符号所在格子周围必须被至少一条同色线经过且不被异色线经过。'
       ],
+      extras: [
+        { season: 'wc6', text: '只对带有框的符号启用色限规则。' }
+      ],
       related: [],
-      seasons: ['wc2']
+      seasons: ['wc2', 'wc6']
     },
     {
       id: 'cloud',
@@ -120,7 +127,7 @@ window.WC_DATA = {
         '在消除阶段开头，云终端以任意顺序发生效果：选取一个所在区域的格子，将这格和云终端所在的格子从原先的区域中分离并放入该颜色的“云区域”中，该操作不会切割原先区域中的其他格子。云终端发生作用时不能处于自身颜色对应的云区域中。云终端必须发生作用，否则会报错。'
       ],
       related: [],
-      seasons: ['wc3pre']
+      seasons: ['wc3pre', 'wc6']
     },
     {
       id: 'choice',
@@ -133,7 +140,7 @@ window.WC_DATA = {
         '在盘面中所有包含 n 个三角的抉择点中恰好有 n 个被经过。'
       ],
       related: [],
-      seasons: ['wc3pre']
+      seasons: ['wc3pre', 'wc6']
     },
     {
       id: 'vaccine',
@@ -160,7 +167,7 @@ window.WC_DATA = {
         '二重点可以且必须经过两次。'
       ],
       related: [],
-      seasons: ['wc3']
+      seasons: ['wc3', 'wc6']
     },
     {
       id: 'phagocyte',
@@ -173,7 +180,7 @@ window.WC_DATA = {
         '在消除阶段开头，若吞噬细胞所在区域所有符号均报错，则消除区域内所有符号，否则不消除并报错。'
       ],
       related: [],
-      seasons: ['wc3']
+      seasons: ['wc3', 'wc6']
     },
     {
       id: 'antigen',
@@ -186,7 +193,7 @@ window.WC_DATA = {
         '在消除阶段，抗原可以且必须消除同区域一个正确符号。'
       ],
       related: [],
-      seasons: ['wc3']
+      seasons: ['wc3', 'wc6']
     },
     {
       id: 'fractal',
@@ -200,7 +207,7 @@ window.WC_DATA = {
         '对于双线题目，分形格要么被两条线都经过，要么都不经过。有时分形格之间有重叠，会通过给格子涂不同颜色来表示。'
       ],
       related: [],
-      seasons: ['wc3']
+      seasons: ['wc3', 'wc6']
     },
     {
       id: 'congruent',
@@ -214,7 +221,7 @@ window.WC_DATA = {
         '不与普通俄方共享判定。'
       ],
       related: [],
-      seasons: ['wc4']
+      seasons: ['wc4', 'wc6']
     },
     {
       id: 'pushblock',
@@ -228,7 +235,7 @@ window.WC_DATA = {
         '被推动的符号将在最终位置发挥作用。'
       ],
       related: ['boxpoint'],
-      seasons: ['wc4']
+      seasons: ['wc4', 'wc6']
     },
     {
       id: 'enlarge',
@@ -241,7 +248,7 @@ window.WC_DATA = {
         '选取一个同区域的俄方或空心俄方，使其大小放大一倍。'
       ],
       related: [],
-      seasons: ['wc4']
+      seasons: ['wc4', 'wc6']
     },
     {
       id: 'boxpoint',
@@ -254,7 +261,7 @@ window.WC_DATA = {
         '品红色的必经点需要有伙伴方块（带有爱心的可移动符号）占据。'
       ],
       related: ['pushblock'],
-      seasons: ['wc4']
+      seasons: ['wc4', 'wc6']
     },
     {
       id: 'linesplit',
@@ -267,7 +274,7 @@ window.WC_DATA = {
         '画线经过此处时向两侧分裂成两条线，两条线关于进入此处的线段对称。'
       ],
       related: [],
-      seasons: ['wc4']
+      seasons: ['wc4', 'wc6']
     },
     {
       id: 'newpath',
@@ -279,8 +286,11 @@ window.WC_DATA = {
       rule: [
         '对于多种颜色的新路径点，恰有一种颜色的全部点被经过，其他颜色的点均不经过。'
       ],
+      extras: [
+        { season: 'wc6', text: '该符号以粉色底色呈现，以和原版符号（天蓝色底色）区分。' }
+      ],
       related: [],
-      seasons: ['wc5']
+      seasons: ['wc5', 'wc6']
     },
     {
       id: 'newcolor',
@@ -291,6 +301,9 @@ window.WC_DATA = {
       tagline: '相同颜色的新色块不能处于同一区域',
       rule: [
         '相同颜色的新色块不能处于同一区域。不同颜色的新色块不作要求。'
+      ],
+      extras: [
+        { season: 'wc6', text: '该符号以粉色底色呈现，以和原版符号（天蓝色底色）区分。' }
       ],
       related: [],
       seasons: ['wc5']
@@ -305,8 +318,11 @@ window.WC_DATA = {
       rule: [
         '新八角星所在的区域恰有另外两个与自身颜色相同的符号。'
       ],
+      extras: [
+        { season: 'wc6', text: '该符号以粉色底色呈现，以和原版符号（天蓝色底色）区分。' }
+      ],
       related: [],
-      seasons: ['wc5']
+      seasons: ['wc5', 'wc6']
     },
     {
       id: 'newpoly',
@@ -319,8 +335,11 @@ window.WC_DATA = {
         '新俄方所在区域的空格形状能由该区域的俄方拼出。',
         '斜的新俄方允许形状旋转，空心的新俄方是消除一层。'
       ],
+      extras: [
+        { season: 'wc6', text: '该符号以粉色底色呈现，以和原版符号（天蓝色底色）区分。' }
+      ],
       related: [],
-      seasons: ['wc5']
+      seasons: ['wc5', 'wc6']
     },
     {
       id: 'newanti',
@@ -333,8 +352,11 @@ window.WC_DATA = {
         '新抗体使所在区域内的一类没有全部不报错的符号改为使用原版判定。',
         '新抗体生效后不会消失。'
       ],
+      extras: [
+        { season: 'wc6', text: '该符号以粉色底色呈现，以和原版符号（天蓝色底色）区分。' }
+      ],
       related: [],
-      seasons: ['wc5']
+      seasons: ['wc5', 'wc6']
     },
     {
       id: 'newtri',
@@ -346,10 +368,68 @@ window.WC_DATA = {
       rule: [
         '新三角的个数表示所在格四个顶点被经过的数量。'
       ],
+      extras: [
+        { season: 'wc6', text: '该符号以粉色底色呈现，以和原版符号（天蓝色底色）区分。' }
+      ],
       related: [],
-      seasons: ['wc5']
+      seasons: ['wc5', 'wc6']
     },
-  ],
+    {
+      id: 'arrow',
+      name: '箭头',
+      image: 'wc6/机制/箭头.png',
+      page: 'mechanism/箭头.html',
+      note: '来自 Witness RPG Mod，第6届使用',
+      tagline: '折线头数量指示该方向上线条经过的次数',
+      rule: [
+        '箭头的折线头数量指示在箭头方向上线条经过的次数。特别地，指向边的箭头计数该方向上被经过的边的数量，指向格点的箭头计数该方向上被经过的格点数量。'
+      ],
+      related: [],
+      seasons: ['wc6']
+    },
+    {
+      id: 'cupid',
+      name: '丘比特',
+      image: 'wc6/机制/丘比特.png',
+      page: 'mechanism/丘比特.html',
+      note: '第6届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '绑定区域内两个符号，使它们同时具有另一个符号的属性',
+      rule: [
+        '丘比特使所在区域内的两个其他符号绑定，这两个符号同时具有另一个符号的属性。',
+        '丘比特必须发挥作用。'
+      ],
+      related: [],
+      seasons: ['wc6']
+    },
+    {
+      id: 'pillar',
+      name: '绕线柱',
+      image: 'wc6/机制/绕线柱.png',
+      page: 'mechanism/绕线柱.html',
+      note: '第6届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '细绳会被绕线柱挡住并弯折，结束时需接触细绳',
+      rule: [
+        '对于含有绕线柱的题目，存在一根细绳从画线起点出发跟随画线移动，细绳会保持紧绷，且会被绕线柱“挡住”而发生弯折，绕线柱在画线结束时需要接触该细绳。',
+        '画线不能穿过细绳。'
+      ],
+      related: [],
+      seasons: ['wc6']
+    },
+    {
+      id: 'gravity',
+      name: '引力源',
+      image: 'wc6/机制/引力源.png',
+      page: 'mechanism/引力源.html',
+      note: '第6届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '结算前把四周的线段向自身方向拉动一格',
+      rule: [
+        '完成画线后、结算之前，引力源会使其左、右、上、下侧的一格长线段分别向右、左、下、上移动一格。',
+        '不同引力源提供的位移可以叠加。'
+      ],
+      related: [],
+      seasons: ['wc6']
+    }
+    ],
 
   seasons: [
     {
@@ -820,6 +900,62 @@ window.WC_DATA = {
         { id: '7-16', name: '7-16', group: '第7章', file: '题目/7-16.png' },
 
         { id: '8-1', name: '8-1', group: '第8章', file: '题目/8-1.png' }
+      ]
+    },
+    {
+      id: 'wc6',
+      no: 6,
+      dir: 'wc6',
+      title: '第6届见联会',
+      short: '第6届',
+      date: '2021-01-21',
+      time: '下午',
+      duration: '限时 2.5 小时',
+      format: '限时图片做题并提交',
+      mechanismOrder: [
+        'choice', 'twopoint', 'linesplit', 'pushblock', 'boxpoint', 'arrow', 'resist', 'antigen', 'phagocyte', 'flip', 'num', 'enlarge', 'congruent',
+        'climit', 'ring', 'dot', 'cloud', 'fractal', 'newpath', 'newocto', 'newpoly', 'newtri', 'newanti', 'cupid', 'pillar', 'gravity'
+      ],
+      facts: [
+        { k: '比赛时间', v: '2021-01-21 下午（UTC+8）· 限时 2.5 小时' },
+        { k: '比赛形式', v: '限时图片做题并提交' }
+      ],
+      archive: {
+        url: 'https://github.com/xxuurruuii/Witcup-Archive/releases/download/wc6/wc6.zip',
+        label: '下载第6届原始资料包'
+      },
+      puzzles: [
+        { id: 'A1冰与火之舞', name: 'A1冰与火之舞', group: 'A卷', file: '题目/A1冰与火之舞.jpg' },
+        { id: 'A2列阵', name: 'A2列阵', group: 'A卷', file: '题目/A2列阵.jpg' },
+        { id: 'A3数独', name: 'A3数独', group: 'A卷', file: '题目/A3数独.jpg' },
+        { id: 'A4藏宝图', name: 'A4藏宝图', group: 'A卷', file: '题目/A4藏宝图.jpg' },
+        { id: 'A5运送物资', name: 'A5运送物资', group: 'A卷', file: '题目/A5运送物资.jpg' },
+        { id: 'A6蜂窝谜图', name: 'A6蜂窝谜图', group: 'A卷', file: '题目/A6蜂窝谜图.jpg' },
+        { id: 'A7百慕小三角', name: 'A7百慕小三角', group: 'A卷', file: '题目/A7百慕小三角.jpg' },
+        { id: 'A8步步高升', name: 'A8步步高升', group: 'A卷', file: '题目/A8步步高升.jpg' },
+        { id: 'A9简单的几何学', name: 'A9简单的几何学', group: 'A卷', file: '题目/A9简单的几何学.jpg' },
+        { id: 'A10世界线收束', name: 'A10世界线收束', group: 'A卷', file: '题目/A10世界线收束.jpg' },
+
+        { id: 'B1-3', name: 'B1-3', group: 'B卷', file: '题目/B1-3.jpg', hidden: true },
+        { id: 'B1命中注定', name: 'B1命中注定', group: 'B卷', file: '题目/B1命中注定.jpg' },
+        { id: 'B2金弓', name: 'B2金弓', group: 'B卷', file: '题目/B2金弓.jpg' },
+        { id: 'B3蝴蝶仙子', name: 'B3蝴蝶仙子', group: 'B卷', file: '题目/B3蝴蝶仙子.jpg' },
+        { id: 'B4-6', name: 'B4-6', group: 'B卷', file: '题目/B4-6.jpg', hidden: true },
+        { id: 'B4八大山人', name: 'B4八大山人', group: 'B卷', file: '题目/B4八大山人.jpg' },
+        { id: 'B5双重点阵', name: 'B5双重点阵', group: 'B卷', file: '题目/B5双重点阵.jpg' },
+        { id: 'B6经典追求', name: 'B6经典追求', group: 'B卷', file: '题目/B6经典追求.jpg' },
+        { id: 'B7-9', name: 'B7-9', group: 'B卷', file: '题目/B7-9.jpg', hidden: true },
+        { id: 'B7来我身边', name: 'B7来我身边', group: 'B卷', file: '题目/B7来我身边.jpg' },
+        { id: 'B8引力乱流', name: 'B8引力乱流', group: 'B卷', file: '题目/B8引力乱流.jpg' },
+        { id: 'B9众星捧月', name: 'B9众星捧月', group: 'B卷', file: '题目/B9众星捧月.jpg' },
+
+        { id: 'C1平行宇宙', name: 'C1平行宇宙', group: 'C卷', file: '题目/C1平行宇宙.jpg' },
+        { id: 'C2雷达迷宫', name: 'C2雷达迷宫', group: 'C卷', file: '题目/C2雷达迷宫.jpg' },
+        { id: 'C3四季回环', name: 'C3四季回环', group: 'C卷', file: '题目/C3四季回环.jpg' },
+        { id: 'C4无彩世界', name: 'C4无彩世界', group: 'C卷', file: '题目/C4无彩世界.jpg' },
+        { id: 'C5勇攀高峰-1', name: 'C5勇攀高峰-1', group: 'C卷', file: '题目/C5勇攀高峰-1.jpg' },
+        { id: 'C5勇攀高峰-2', name: 'C5勇攀高峰-2', group: 'C卷', file: '题目/C5勇攀高峰-2.jpg', hidden: true },
+        { id: 'C6张灯结彩', name: 'C6张灯结彩', group: 'C卷', file: '题目/C6张灯结彩.jpg' }
       ]
     }
   ]

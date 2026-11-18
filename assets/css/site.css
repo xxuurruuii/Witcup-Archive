@@ -678,6 +678,31 @@ h3 { font-size: 1.05rem; }
 
 .rule-card li::marker { color: var(--text); }
 
+/* 按届次区分的补充说明（例如同一机制在不同届的呈现差异） */
+
+.rule-card ul.rule-extra {
+  list-style: none;
+  margin-top: 22px;
+  padding-left: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: .88rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.rule-extra-season {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--text);
+  vertical-align: 1px;
+}
+
 .source-note {
   margin: 26px 0 0;
   padding-top: 18px;

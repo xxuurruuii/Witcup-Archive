@@ -57,6 +57,14 @@
   var rows = linkRow('相关机制', relatedLinks) + linkRow('出现轮次', seasonLinks);
   var navHtml = rows ? '<nav class="mech-links" aria-label="机制导航">' + rows + '</nav>' : '';
 
+  /* 按届次区分的补充说明，例如同一机制在不同届的呈现差异。 */
+  var extrasHtml = (mech.extras || []).map(function (extra) {
+    var target = seasons.find(function (item) { return item.id === extra.season; });
+    var label = target ? (target.short || target.title) : extra.season;
+    return '<li><span class="rule-extra-season">' + esc(label) + '</span>' + esc(extra.text) + '</li>';
+  }).join('');
+  if (extrasHtml) extrasHtml = '<ul class="rule-extra">' + extrasHtml + '</ul>';
+
   root.innerHTML = '' +
     '<a class="back-link" href="../index.html#seasons">← 返回首页</a>' +
     '<h1>' + esc(mech.name) + '</h1>' +
@@ -75,6 +83,7 @@
           '<ul>' + (mech.rule || []).map(function (line) {
             return '<li>' + esc(line) + '</li>';
           }).join('') + '</ul>' +
+          extrasHtml +
         '</section>' +
         navHtml +
       '</div>' +
