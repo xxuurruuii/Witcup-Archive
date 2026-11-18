@@ -10,11 +10,7 @@
   var season = data.seasons.find(function (item) {
     return item.id === seasonId;
   }) || data.seasons[0];
-  /* 标记为 hidden 的条目是规则说明等非题图，不参与作答与翻页。 */
-  var visiblePuzzles = season ? (season.puzzles || []).filter(function (item) {
-    return !item.hidden;
-  }) : [];
-  if (!visiblePuzzles.length) return;
+  if (!season || !(season.puzzles || []).length) return;
 
   var COLORS = [
     { value: '#f2d43c', label: '黄色' },
@@ -383,7 +379,7 @@
     naturalW = 0;
     naturalH = 0;
     restoreTool(puzzle);
-    groupPuzzles = visiblePuzzles.filter(function (item) {
+    groupPuzzles = season.puzzles.filter(function (item) {
       return item.group === puzzle.group;
     });
     groupIndex = groupPuzzles.findIndex(function (item) {
@@ -540,8 +536,8 @@
 
   /* ---------- 启动 ---------- */
 
-  var requested = visiblePuzzles.find(function (item) {
+  var requested = season.puzzles.find(function (item) {
     return item.id === params.get('p');
   });
-  loadPuzzle(requested || visiblePuzzles[0]);
+  loadPuzzle(requested || season.puzzles[0]);
 })();

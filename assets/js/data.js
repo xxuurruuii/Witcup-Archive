@@ -936,15 +936,15 @@ window.WC_DATA = {
         { id: 'A9简单的几何学', name: 'A9简单的几何学', group: 'A卷', file: '题目/A9简单的几何学.jpg' },
         { id: 'A10世界线收束', name: 'A10世界线收束', group: 'A卷', file: '题目/A10世界线收束.jpg' },
 
-        { id: 'B1-3', name: 'B1-3', group: 'B卷', file: '题目/B1-3.jpg', hidden: true },
+        { id: 'B1-3', name: 'B1-3', group: 'B卷', file: '题目/B1-3.jpg', nonPuzzle: true },
         { id: 'B1命中注定', name: 'B1命中注定', group: 'B卷', file: '题目/B1命中注定.jpg' },
         { id: 'B2金弓', name: 'B2金弓', group: 'B卷', file: '题目/B2金弓.jpg' },
         { id: 'B3蝴蝶仙子', name: 'B3蝴蝶仙子', group: 'B卷', file: '题目/B3蝴蝶仙子.jpg' },
-        { id: 'B4-6', name: 'B4-6', group: 'B卷', file: '题目/B4-6.jpg', hidden: true },
+        { id: 'B4-6', name: 'B4-6', group: 'B卷', file: '题目/B4-6.jpg', nonPuzzle: true },
         { id: 'B4八大山人', name: 'B4八大山人', group: 'B卷', file: '题目/B4八大山人.jpg' },
         { id: 'B5双重点阵', name: 'B5双重点阵', group: 'B卷', file: '题目/B5双重点阵.jpg' },
         { id: 'B6经典追求', name: 'B6经典追求', group: 'B卷', file: '题目/B6经典追求.jpg' },
-        { id: 'B7-9', name: 'B7-9', group: 'B卷', file: '题目/B7-9.jpg', hidden: true },
+        { id: 'B7-9', name: 'B7-9', group: 'B卷', file: '题目/B7-9.jpg', nonPuzzle: true },
         { id: 'B7来我身边', name: 'B7来我身边', group: 'B卷', file: '题目/B7来我身边.jpg' },
         { id: 'B8引力乱流', name: 'B8引力乱流', group: 'B卷', file: '题目/B8引力乱流.jpg' },
         { id: 'B9众星捧月', name: 'B9众星捧月', group: 'B卷', file: '题目/B9众星捧月.jpg' },
@@ -954,7 +954,7 @@ window.WC_DATA = {
         { id: 'C3四季回环', name: 'C3四季回环', group: 'C卷', file: '题目/C3四季回环.jpg' },
         { id: 'C4无彩世界', name: 'C4无彩世界', group: 'C卷', file: '题目/C4无彩世界.jpg' },
         { id: 'C5勇攀高峰-1', name: 'C5勇攀高峰-1', group: 'C卷', file: '题目/C5勇攀高峰-1.jpg' },
-        { id: 'C5勇攀高峰-2', name: 'C5勇攀高峰-2', group: 'C卷', file: '题目/C5勇攀高峰-2.jpg', hidden: true },
+        { id: 'C5勇攀高峰-2', name: 'C5勇攀高峰-2', group: 'C卷', file: '题目/C5勇攀高峰-2.jpg', nonPuzzle: true },
         { id: 'C6张灯结彩', name: 'C6张灯结彩', group: 'C卷', file: '题目/C6张灯结彩.jpg' }
       ]
     }

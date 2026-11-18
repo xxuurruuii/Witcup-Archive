@@ -32,15 +32,13 @@
       .replace(/'/g, '&#39;');
   }
 
-  /* 标记为 hidden 的条目是规则说明等非题图，不计入题量也不在前端显示。 */
-  function visiblePuzzles(season) {
-    return (season.puzzles || []).filter(function (puzzle) {
-      return !puzzle.hidden;
-    });
+  /* nonPuzzle 标记的是规则说明等非题图：照样展示与作答，但不计入题量。 */
+  function isPuzzle(puzzle) {
+    return !puzzle.nonPuzzle;
   }
 
   function countPuzzles(season) {
-    return visiblePuzzles(season).length;
+    return (season.puzzles || []).filter(isPuzzle).length;
   }
 
   function groupPuzzles(puzzles) {
@@ -251,7 +249,7 @@
 
   var puzzleWrap = document.getElementById('puzzle-groups');
   if (puzzleWrap) {
-    var puzzleGroups = groupPuzzles(visiblePuzzles(season));
+    var puzzleGroups = groupPuzzles(season.puzzles);
     var highlightIds = highlightedPuzzles(season);
 
     puzzleWrap.innerHTML = puzzleGroups.map(function (group) {
@@ -270,7 +268,7 @@
         '<div class="puzzle-group">' +
           '<div class="group-label">' +
             '<span class="group-name">' + esc(group.name) + '</span>' +
-            '<span class="group-count">' + group.puzzles.length + ' 题</span>' +
+            '<span class="group-count">' + group.puzzles.filter(isPuzzle).length + ' 题</span>' +
           '</div>' +
           '<div class="tiles">' + tiles + '</div>' +
         '</div>';
