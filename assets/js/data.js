@@ -379,7 +379,7 @@ window.WC_DATA = {
       name: '箭头',
       image: 'wc6/机制/箭头.png',
       page: 'mechanism/箭头.html',
-      note: '来自 Witness RPG Mod，第6届使用',
+      note: '来自 Witness RPG Mod',
       tagline: '折线头数量指示该方向上线条经过的次数',
       rule: [
         '箭头的折线头数量指示在箭头方向上线条经过的次数。特别地，指向边的箭头计数该方向上被经过的边的数量，指向格点的箭头计数该方向上被经过的格点数量。'
