@@ -152,7 +152,12 @@
     var statMechanisms = document.getElementById('stat-mechanisms');
     if (statSeasons) statSeasons.textContent = seasons.length;
     if (statPuzzles) statPuzzles.textContent = totalPuzzles;
-    if (statMechanisms) statMechanisms.textContent = allMechanisms.length;
+    /* 只统计出现在某一届里的机制：原版参考机制（如色块）不计入「原创机制」。 */
+    if (statMechanisms) {
+      statMechanisms.textContent = allMechanisms.filter(function (mech) {
+        return (mech.seasons || []).length > 0;
+      }).length;
+    }
   }
 
   /* 从机制页跳转过来时（?use=<机制 id>），标记出该机制出现的题目。 */

@@ -14,8 +14,10 @@
  * 机制字段（站点级，不隶属于某一届）：
  *   page     机制页路径（相对站点根目录）
  *   note     机制页上「规则」上方的一句话说明，留空则不显示
+ *   文本字段（note / rule / extras.text）里可以写 [文字](https://…)，会渲染成超链接
  *   related  相关机制 id 数组，单向声明（A 指向 B 不代表 B 指向 A）
- *   seasons  出现轮次，填该机制出现过的届次 id，机制页据此生成「出现轮次」按钮
+ *   seasons  出现轮次，填该机制出现过的届次 id，机制页据此生成「出现轮次」按钮；
+ *            留空数组表示只作为规则参考收录的原版机制，不列入任何一届
  */
 /* 第4届第2章的所有题目共用同一条备注，抽成常量避免重复。 */
 const CHAPTER2_NOTE = '此章节的所有符号均隐藏，需要通过报错猜测符号';
@@ -25,7 +27,7 @@ window.WC_DATA = {
     name: '见联会',
     tagline: '见证者玩家社群 · 解谜竞赛档案',
     intro: '这里存档「见联会」历届比赛的时间、赛制、原创机制与全部题目。',
-    updated: '2026-11-08'
+    updated: '2026-11-20'
   },
 
   mechanisms: [
@@ -428,6 +430,100 @@ window.WC_DATA = {
       ],
       related: [],
       seasons: ['wc6']
+    },
+    {
+      id: 'island',
+      name: '环岛',
+      image: 'wc7/机制/环岛.png',
+      page: 'mechanism/环岛.html',
+      note: '第7届见联会原创机制，以赛中互动猜规则形式给出',
+      tagline: '所在格子周围必须有线经过，且方向与符号一致',
+      rule: [
+        '环岛所在的格子周围必须有线经过，且所有经过的线方向和该符号所示方向匹配。'
+      ],
+      related: [],
+      seasons: ['wc7']
+    },
+    {
+      id: 'cosmic',
+      name: '宇宙快车',
+      image: 'wc7/机制/宇宙快车.png',
+      page: 'mechanism/宇宙快车.html',
+      note: '第7届见联会原创机制，以赛中互动猜规则形式给出，规则灵感来源于游戏《[Cosmic Express](https://store.steampowered.com/app/583270/Cosmic_Express)》',
+      tagline: '画线模拟一列可载一人的火车，把所有乘客送进房子',
+      rule: [
+        '存在此类符号时，画线将模拟一个可载一人的火车，经过单个乘客格旁时该乘客会上车，载客经过可进入的房子格旁时乘客会下车并占据此房子，同时经过两个乘客旁时乘客会拒绝上车，同时经过两个房子旁时会进入左侧的那个。画线结束时所有乘客都需要抵达房子。',
+        '乘客离开自身格时该符号视为被消除；乘客只能进入和自己同色或黑色的房子，进入房子后该房子的颜色会变为该乘客的颜色，每个房子只能进入一个乘客。'
+      ],
+      related: [],
+      seasons: ['wc7']
+    },
+    {
+      id: 'pathmatch',
+      name: '路径匹配',
+      image: 'wc7/机制/路径匹配.png',
+      page: 'mechanism/路径匹配.html',
+      note: '第7届见联会原创机制，以赛中互动猜规则形式给出',
+      tagline: '同种符号的数量需与区域内该种路径的数量相等',
+      rule: [
+        '在每个区域中，对于同种路径匹配符号，它的数量和区域内这种路径（如断路、非断路、T字路口、终点等）的数量需要相等。'
+      ],
+      related: [],
+      seasons: ['wc7']
+    },
+    {
+      id: 'minesweeper',
+      name: '扫雷',
+      image: 'wc7/机制/扫雷.png',
+      page: 'mechanism/扫雷.html',
+      note: '第7届见联会原创机制，以赛中互动猜规则形式给出',
+      tagline: '数字表示周围 8 格中不与自身同区域的格子数量',
+      rule: [
+        '数字表示周围 8 格中不与自身处于同一区域的格子数量。'
+      ],
+      related: [],
+      seasons: ['wc7']
+    },
+    {
+      id: 'laser',
+      name: '激光',
+      image: 'wc7/机制/激光.png',
+      page: 'mechanism/激光.html',
+      note: '第7届见联会原创机制，以赛中互动猜规则形式给出',
+      tagline: '激光遇线反射，必经点的颜色需与激光颜色匹配',
+      rule: [
+        '激光从激光发射器出发，遇到画线会反射，激光不能穿过激光发射器。',
+        '经过激光必经点的激光颜色需要和激光必经点的颜色匹配，其中激光的颜色在此点可以叠加，如绿+蓝=青。'
+      ],
+      related: [],
+      seasons: ['wc7']
+    },
+    {
+      id: 'allwrong',
+      name: '全错',
+      image: 'wc7/机制/全错.png',
+      page: 'mechanism/全错.html',
+      note: '第7届见联会原创机制，以赛中互动猜规则形式给出',
+      tagline: '启用时盘面上的所有符号都需要报错',
+      rule: [
+        '在起点标注抗体标志的题目启用全错规则。启用全错规则时，盘面上的所有符号都需要报错。'
+      ],
+      related: ['colorblock'],
+      seasons: ['wc7']
+    },
+    {
+      id: 'colorblock',
+      name: '色块',
+      image: 'wc7/机制/色块.png',
+      page: 'mechanism/色块.html',
+      note: '见证者原版机制',
+      tagline: '每个色块的颜色需是所在区域中唯一最多的',
+      rule: [
+        '对于每个色块，其颜色需要是所在区域的色块中唯一最多的。',
+        '在无报错等机制相关的符号时，该规则等价于同一区域内没有不同颜色的色块。'
+      ],
+      related: ['allwrong'],
+      seasons: []
     }
     ],
 
@@ -956,6 +1052,173 @@ window.WC_DATA = {
         { id: 'C5勇攀高峰-1', name: 'C5勇攀高峰-1', group: 'C卷', file: '题目/C5勇攀高峰-1.jpg' },
         { id: 'C5勇攀高峰-2', name: 'C5勇攀高峰-2', group: 'C卷', file: '题目/C5勇攀高峰-2.jpg', nonPuzzle: true },
         { id: 'C6张灯结彩', name: 'C6张灯结彩', group: 'C卷', file: '题目/C6张灯结彩.jpg' }
+      ]
+    },
+    {
+      id: 'wc7',
+      no: 7,
+      dir: 'wc7',
+      title: '第7届见联会 What the Witness?',
+      short: '第7届',
+      date: '2021-08-15',
+      time: '晚',
+      duration: '限时 2.5 小时',
+      format: '客户端内进行，交互式猜规则',
+      spoilerMechanisms: true,
+      mechanismOrder: ['island', 'cosmic', 'pathmatch', 'minesweeper', 'laser', 'allwrong'],
+      facts: [
+        { k: '比赛时间', v: '2021-08-15 19:30–22:00（UTC+8）· 限时 2.5 小时' },
+        { k: '比赛形式', v: '客户端内进行 · 自动判题 · 互动式猜规则' }
+      ],
+      links: [
+        {
+          label: '打开互动版本',
+          url: 'https://html-classic.itch.zone/html/20661242/index.html?v=1795090754',
+          primary: true
+        }
+      ],
+      puzzles: [
+        { id: 'N00', name: 'N00', group: 'N', file: '题目/N00.png' },
+        { id: 'N01', name: 'N01', group: 'N', file: '题目/N01.png' },
+        { id: 'N02', name: 'N02', group: 'N', file: '题目/N02.png' },
+        { id: 'N03', name: 'N03', group: 'N', file: '题目/N03.png' },
+        { id: 'N04', name: 'N04', group: 'N', file: '题目/N04.png' },
+        { id: 'N05', name: 'N05', group: 'N', file: '题目/N05.png' },
+        { id: 'N06', name: 'N06', group: 'N', file: '题目/N06.png' },
+        { id: 'N07', name: 'N07', group: 'N', file: '题目/N07.png' },
+        { id: 'N08', name: 'N08', group: 'N', file: '题目/N08.png' },
+        { id: 'N09', name: 'N09', group: 'N', file: '题目/N09.png' },
+        { id: 'N10', name: 'N10', group: 'N', file: '题目/N10.png' },
+        { id: 'N11', name: 'N11', group: 'N', file: '题目/N11.png' },
+
+        { id: 'A01', name: 'A01', group: 'A', file: '题目/A01.png' },
+        { id: 'A02', name: 'A02', group: 'A', file: '题目/A02.png' },
+        { id: 'A03', name: 'A03', group: 'A', file: '题目/A03.png' },
+        { id: 'A04', name: 'A04', group: 'A', file: '题目/A04.png' },
+        { id: 'A05', name: 'A05', group: 'A', file: '题目/A05.png' },
+        { id: 'A06', name: 'A06', group: 'A', file: '题目/A06.png' },
+        { id: 'A07', name: 'A07', group: 'A', file: '题目/A07.png' },
+        { id: 'A08', name: 'A08', group: 'A', file: '题目/A08.png' },
+        { id: 'A09', name: 'A09', group: 'A', file: '题目/A09.png' },
+        { id: 'A10', name: 'A10', group: 'A', file: '题目/A10.png' },
+        { id: 'A11', name: 'A11', group: 'A', file: '题目/A11.png' },
+        { id: 'A12', name: 'A12', group: 'A', file: '题目/A12.png' },
+
+        { id: 'B01', name: 'B01', group: 'B', file: '题目/B01.png' },
+        { id: 'B02', name: 'B02', group: 'B', file: '题目/B02.png' },
+        { id: 'B03', name: 'B03', group: 'B', file: '题目/B03.png' },
+        { id: 'B04', name: 'B04', group: 'B', file: '题目/B04.png' },
+        { id: 'B05', name: 'B05', group: 'B', file: '题目/B05.png' },
+        { id: 'B06', name: 'B06', group: 'B', file: '题目/B06.png' },
+        { id: 'B08', name: 'B08', group: 'B', file: '题目/B08.png' },
+        { id: 'B09', name: 'B09', group: 'B', file: '题目/B09.png' },
+        { id: 'B11', name: 'B11', group: 'B', file: '题目/B11.png' },
+        { id: 'B10', name: 'B10', group: 'B', file: '题目/B10.png' },
+        { id: 'B07', name: 'B07', group: 'B', file: '题目/B07.png' },
+
+        { id: 'C01', name: 'C01', group: 'C', file: '题目/C01.png' },
+        { id: 'C02', name: 'C02', group: 'C', file: '题目/C02.png' },
+        { id: 'C03', name: 'C03', group: 'C', file: '题目/C03.png' },
+        { id: 'C04', name: 'C04', group: 'C', file: '题目/C04.png' },
+        { id: 'C05', name: 'C05', group: 'C', file: '题目/C05.png' },
+        { id: 'C06', name: 'C06', group: 'C', file: '题目/C06.png' },
+        { id: 'C07', name: 'C07', group: 'C', file: '题目/C07.png' },
+        { id: 'C08', name: 'C08', group: 'C', file: '题目/C08.png' },
+        { id: 'C09', name: 'C09', group: 'C', file: '题目/C09.png' },
+        { id: 'C10', name: 'C10', group: 'C', file: '题目/C10.png' },
+        { id: 'C14', name: 'C14', group: 'C', file: '题目/C14.png' },
+        { id: 'C21', name: 'C21', group: 'C', file: '题目/C21.png' },
+        { id: 'C22', name: 'C22', group: 'C', file: '题目/C22.png' },
+        { id: 'C23', name: 'C23', group: 'C', file: '题目/C23.png' },
+        { id: 'C24', name: 'C24', group: 'C', file: '题目/C24.png' },
+        { id: 'C15', name: 'C15', group: 'C', file: '题目/C15.png' },
+        { id: 'C16', name: 'C16', group: 'C', file: '题目/C16.png' },
+        { id: 'C17', name: 'C17', group: 'C', file: '题目/C17.png' },
+        { id: 'C25', name: 'C25', group: 'C', file: '题目/C25.png' },
+        { id: 'C26', name: 'C26', group: 'C', file: '题目/C26.png' },
+        { id: 'C11', name: 'C11', group: 'C', file: '题目/C11.png' },
+        { id: 'C12', name: 'C12', group: 'C', file: '题目/C12.png' },
+        { id: 'C13', name: 'C13', group: 'C', file: '题目/C13.png' },
+        { id: 'C19', name: 'C19', group: 'C', file: '题目/C19.png' },
+        { id: 'C27', name: 'C27', group: 'C', file: '题目/C27.png' },
+        { id: 'C28', name: 'C28', group: 'C', file: '题目/C28.png' },
+        { id: 'C29', name: 'C29', group: 'C', file: '题目/C29.png' },
+        { id: 'C34', name: 'C34', group: 'C', file: '题目/C34.png' },
+        { id: 'C30', name: 'C30', group: 'C', file: '题目/C30.png' },
+        { id: 'C31', name: 'C31', group: 'C', file: '题目/C31.png' },
+        { id: 'C33', name: 'C33', group: 'C', file: '题目/C33.png' },
+        { id: 'C32', name: 'C32', group: 'C', file: '题目/C32.png' },
+        { id: 'C18', name: 'C18', group: 'C', file: '题目/C18.png' },
+        { id: 'C20', name: 'C20', group: 'C', file: '题目/C20.png' },
+
+        { id: 'E01', name: 'E01', group: 'E', file: '题目/E01.png' },
+        { id: 'E02', name: 'E02', group: 'E', file: '题目/E02.png' },
+        { id: 'E03', name: 'E03', group: 'E', file: '题目/E03.png' },
+        { id: 'E04', name: 'E04', group: 'E', file: '题目/E04.png' },
+        { id: 'E05', name: 'E05', group: 'E', file: '题目/E05.png' },
+        { id: 'E01-2', name: 'E01-2', group: 'E', file: '题目/E01-2.png' },
+        { id: 'E02-2', name: 'E02-2', group: 'E', file: '题目/E02-2.png' },
+        { id: 'E03-2', name: 'E03-2', group: 'E', file: '题目/E03-2.png' },
+        { id: 'E06', name: 'E06', group: 'E', file: '题目/E06.png' },
+        { id: 'E07', name: 'E07', group: 'E', file: '题目/E07.png' },
+        { id: 'E08', name: 'E08', group: 'E', file: '题目/E08.png' },
+        { id: 'E09', name: 'E09', group: 'E', file: '题目/E09.png' },
+        { id: 'E10', name: 'E10', group: 'E', file: '题目/E10.png' },
+        { id: 'E11', name: 'E11', group: 'E', file: '题目/E11.png' },
+        { id: 'E12', name: 'E12', group: 'E', file: '题目/E12.png' },
+        { id: 'E13', name: 'E13', group: 'E', file: '题目/E13.png' },
+        { id: 'E14', name: 'E14', group: 'E', file: '题目/E14.png' },
+        { id: 'E15', name: 'E15', group: 'E', file: '题目/E15.png' },
+
+        { id: 'D01', name: 'D01', group: 'D', file: '题目/D01.png' },
+        { id: 'D02', name: 'D02', group: 'D', file: '题目/D02.png' },
+        { id: 'D03', name: 'D03', group: 'D', file: '题目/D03.png' },
+        { id: 'D04', name: 'D04', group: 'D', file: '题目/D04.png' },
+        { id: 'D05', name: 'D05', group: 'D', file: '题目/D05.png' },
+        { id: 'D06', name: 'D06', group: 'D', file: '题目/D06.png' },
+        { id: 'D07', name: 'D07', group: 'D', file: '题目/D07.png' },
+        { id: 'D08', name: 'D08', group: 'D', file: '题目/D08.png' },
+        { id: 'D09', name: 'D09', group: 'D', file: '题目/D09.png' },
+        { id: 'D10', name: 'D10', group: 'D', file: '题目/D10.png' },
+        { id: 'D11', name: 'D11', group: 'D', file: '题目/D11.png' },
+        { id: 'D12', name: 'D12', group: 'D', file: '题目/D12.png' },
+        { id: 'D13', name: 'D13', group: 'D', file: '题目/D13.png' },
+        { id: 'D14', name: 'D14', group: 'D', file: '题目/D14.png' },
+        { id: 'D15', name: 'D15', group: 'D', file: '题目/D15.png' },
+        { id: 'D17', name: 'D17', group: 'D', file: '题目/D17.png' },
+        { id: 'D19', name: 'D19', group: 'D', file: '题目/D19.png' },
+        { id: 'D22', name: 'D22', group: 'D', file: '题目/D22.png' },
+        { id: 'D20', name: 'D20', group: 'D', file: '题目/D20.png' },
+
+        { id: 'F01', name: 'F01', group: 'F', file: '题目/F01.png' },
+        { id: 'F02', name: 'F02', group: 'F', file: '题目/F02.png' },
+        { id: 'F03', name: 'F03', group: 'F', file: '题目/F03.png' },
+        { id: 'F04', name: 'F04', group: 'F', file: '题目/F04.png' },
+        { id: 'F05', name: 'F05', group: 'F', file: '题目/F05.png' },
+        { id: 'F06', name: 'F06', group: 'F', file: '题目/F06.png' },
+        { id: 'F07', name: 'F07', group: 'F', file: '题目/F07.png' },
+        { id: 'F14', name: 'F14', group: 'F', file: '题目/F14.png' },
+        { id: 'F13', name: 'F13', group: 'F', file: '题目/F13.png' },
+        { id: 'F08', name: 'F08', group: 'F', file: '题目/F08.png' },
+        { id: 'F10', name: 'F10', group: 'F', file: '题目/F10.png' },
+        { id: 'F09', name: 'F09', group: 'F', file: '题目/F09.png' },
+        { id: 'F11', name: 'F11', group: 'F', file: '题目/F11.png' },
+        { id: 'F15', name: 'F15', group: 'F', file: '题目/F15.png' },
+        { id: 'F16', name: 'F16', group: 'F', file: '题目/F16.png' },
+        { id: 'F17', name: 'F17', group: 'F', file: '题目/F17.png' },
+
+        { id: 'H01-1', name: 'H01-1', group: 'H', file: '题目/H01-1.png' },
+        { id: 'H01-2', name: 'H01-2', group: 'H', file: '题目/H01-2.png' },
+        { id: 'H01-3', name: 'H01-3', group: 'H', file: '题目/H01-3.png' },
+        { id: 'H01-4', name: 'H01-4', group: 'H', file: '题目/H01-4.png' },
+        { id: 'H01-5', name: 'H01-5', group: 'H', file: '题目/H01-5.png' },
+        { id: 'H01', name: 'H01', group: 'H', file: '题目/H01.png' },
+        { id: 'H02-1', name: 'H02-1', group: 'H', file: '题目/H02-1.png' },
+        { id: 'H02-2', name: 'H02-2', group: 'H', file: '题目/H02-2.png' },
+        { id: 'H02-3', name: 'H02-3', group: 'H', file: '题目/H02-3.png' },
+        { id: 'H02-4', name: 'H02-4', group: 'H', file: '题目/H02-4.png' },
+        { id: 'H02-5', name: 'H02-5', group: 'H', file: '题目/H02-5.png' },
+        { id: 'H02', name: 'H02', group: 'H', file: '题目/H02.png' }
       ]
     }
   ]

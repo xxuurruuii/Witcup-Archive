@@ -57,11 +57,22 @@
   var rows = linkRow('相关机制', relatedLinks) + linkRow('出现轮次', seasonLinks);
   var navHtml = rows ? '<nav class="mech-links" aria-label="机制导航">' + rows + '</nav>' : '';
 
+  /* 文本里可以写 [文字](http(s) 链接)，渲染成超链接；其余内容照常转义。 */
+  function richText(text) {
+    return esc(text).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, function (all, label, url) {
+      return '<a href="' + url + '">' + label + '</a>';
+    });
+  }
+
+  function noteHtml(item) {
+    return item.note ? '<p class="rule-note">' + richText(item.note) + '</p>' : '';
+  }
+
   /* 按届次区分的补充说明，例如同一机制在不同届的呈现差异。 */
   var extrasHtml = (mech.extras || []).map(function (extra) {
     var target = seasons.find(function (item) { return item.id === extra.season; });
     var label = target ? (target.short || target.title) : extra.season;
-    return '<li><span class="rule-extra-season">' + esc(label) + '</span>' + esc(extra.text) + '</li>';
+    return '<li><span class="rule-extra-season">' + esc(label) + '</span>' + richText(extra.text) + '</li>';
   }).join('');
   if (extrasHtml) extrasHtml = '<ul class="rule-extra">' + extrasHtml + '</ul>';
 
@@ -78,10 +89,10 @@
       '</figure>' +
       '<div>' +
         '<section class="rule-card">' +
-          (mech.note ? '<p class="rule-note">' + esc(mech.note) + '</p>' : '') +
+          noteHtml(mech) +
           '<h2>规则</h2>' +
           '<ul>' + (mech.rule || []).map(function (line) {
-            return '<li>' + esc(line) + '</li>';
+            return '<li>' + richText(line) + '</li>';
           }).join('') + '</ul>' +
           extrasHtml +
         '</section>' +
@@ -92,6 +103,6 @@
   document.title = mech.name + ' · 见联会存档';
   var description = document.querySelector('meta[name="description"]');
   if (description) {
-    description.setAttribute('content', '见联会原创机制「' + mech.name + '」的完整规则说明。');
+    description.setAttribute('content', '见联会机制「' + mech.name + '」的完整规则说明。');
   }
 })();
