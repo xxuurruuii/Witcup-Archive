@@ -10,6 +10,11 @@
  *   facts    赛制信息卡片；样卷之类没有举办时间的，时间写「无」
  *   links    相关链接（可选）：{ label, url, primary }，primary 的用实心按钮
  *   spoilerMechanisms  为 true 时，自定义机制卡片的名称与简介默认被剧透条盖住
+ *   groupSuffix      作答页进度里组名后的后缀；不写则自动判断（卷/组/部分/章 之外补「组」）
+ *
+ * 题目字段：id / name / group / file，另有
+ *   count    该图包含的题数，默认 1；规则说明、图例等图写 0，仍会展示与作答但不计入题量
+ *   note     作答页顶部的备注
  *
  * 机制字段（站点级，不隶属于某一届）：
  *   page     机制页路径（相对站点根目录）
@@ -522,8 +527,105 @@ window.WC_DATA = {
         '对于每个色块，其颜色需要是所在区域的色块中唯一最多的。',
         '在无报错等机制相关的符号时，该规则等价于同一区域内没有不同颜色的色块。'
       ],
-      related: ['allwrong'],
+      related: ['allwrong', 'outlet', 'horn'],
       seasons: []
+    },
+    {
+      id: 'meta',
+      name: 'Meta',
+      image: 'wc8/机制/Meta.png',
+      page: 'mechanism/Meta.html',
+      note: '第8届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '作答改为放置给定符号，使题目的解的数量为给定数',
+      rule: [
+        '题目的作答形式切换为放置给定的符号，要求放置符号后题目的解的数量为给定的数。',
+        '在第8届的Meta章节中，给定符号放置于盘外，解的数量要求标注于起点。'
+      ],
+      related: [],
+      seasons: ['wc8']
+    },
+    {
+      id: 'symmetry',
+      name: '对称轴',
+      image: 'wc8/机制/对称轴.png',
+      page: 'mechanism/对称轴.html',
+      note: '第8届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '表示所在区域形状的所有对称轴方向',
+      rule: [
+        '符号表示所在区域形状的所有对称轴方向，符号中未包含的对称轴方向不能是所在区域形状的对称轴。',
+        '符号的位置不要求在该区域的真实对称轴上。每个区域内不能多于一个对称轴符号。'
+      ],
+      related: [],
+      seasons: ['wc8']
+    },
+    {
+      id: 'outlet',
+      name: '出水口',
+      image: 'wc8/机制/出水口.png',
+      page: 'mechanism/出水口.html',
+      note: '第8届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '所在格缓慢产生水，被水淹没的符号需要报错',
+      rule: [
+        '画线结束后，出水口所在格子缓慢产生水，水会被线阻挡，受向下重力流动，不考虑气压。',
+        '被水淹没的非出水口符号需要报错，特别的，在水中的俄方不参与俄方拼接，抗体不能消除水中的报错符号，可以消除水中的未报错符号，抗体消除符号后抗体和该符号消失。'
+      ],
+      related: ['colorblock'],
+      seasons: ['wc8']
+    },
+    {
+      id: 'horn',
+      name: '号角',
+      image: 'wc8/机制/号角.png',
+      page: 'mechanism/号角.html',
+      note: '第8届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '某种颜色的号角全被经过时，该颜色元素放弃报错',
+      rule: [
+        '总不报错；如果某个颜色的所有号角都被经过，那么该颜色的所有元素放弃报错，但它们不消失。',
+        '特别地，放弃报错的抗体不能消除元素，且抗体不能消除放弃报错的元素。'
+      ],
+      related: ['colorblock'],
+      seasons: ['wc8']
+    },
+    {
+      id: 'tradestation',
+      name: '交易站',
+      image: 'wc8/机制/交易站.png',
+      page: 'mechanism/交易站.html',
+      note: '第8届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '把第一次被经过处两侧最近的两个符号交换位置',
+      rule: [
+        '画线结束后，找到交易站第一次被经过的边，沿线分别向前和向后找到第一个经过的除自身外的符号，然后将这两个符号交换位置。',
+        '如果交易站没有被经过、在某个方向找不到符号、在某个方向同时找到了两个符号、或两侧找到的两个符号完全相同，则交易站报错并不进行交换。'
+      ],
+      related: [],
+      seasons: ['wc8']
+    },
+    {
+      id: 'stamp',
+      name: '印章',
+      image: 'wc8/机制/印章.png',
+      page: 'mechanism/印章.html',
+      note: '第8届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '所有印章的判定范围内的画线情况相同',
+      rule: [
+        '盘面外的小盘表示印章的判定范围，盘内的所有印章对应的判定范围（可旋转，包括两根短线）内的画线情况相同。'
+      ],
+      related: [],
+      seasons: ['wc8']
+    },
+    {
+      id: 'morse',
+      name: '电码',
+      image: 'wc8/机制/电码.png',
+      page: 'mechanism/电码.html',
+      note: '第8届见联会原创机制，以赛中阅读文本形式给出',
+      tagline: '表示所在直线上画线经过的点与线',
+      rule: [
+        '电码表示其所在直线上画线经过的情况，其中经过一个点为点，经过一段线（不计长度）为线，直线上两个方向均可。',
+        '电码符号有横和竖两种版本，斜向放置的电码符号允许两个方向之一。'
+      ],
+      related: [],
+      seasons: ['wc8']
     }
     ],
 
@@ -1032,15 +1134,15 @@ window.WC_DATA = {
         { id: 'A9简单的几何学', name: 'A9简单的几何学', group: 'A卷', file: '题目/A9简单的几何学.jpg' },
         { id: 'A10世界线收束', name: 'A10世界线收束', group: 'A卷', file: '题目/A10世界线收束.jpg' },
 
-        { id: 'B1-3', name: 'B1-3', group: 'B卷', file: '题目/B1-3.jpg', nonPuzzle: true },
+        { id: 'B1-3', name: 'B1-3', group: 'B卷', file: '题目/B1-3.jpg', count: 0 },
         { id: 'B1命中注定', name: 'B1命中注定', group: 'B卷', file: '题目/B1命中注定.jpg' },
         { id: 'B2金弓', name: 'B2金弓', group: 'B卷', file: '题目/B2金弓.jpg' },
         { id: 'B3蝴蝶仙子', name: 'B3蝴蝶仙子', group: 'B卷', file: '题目/B3蝴蝶仙子.jpg' },
-        { id: 'B4-6', name: 'B4-6', group: 'B卷', file: '题目/B4-6.jpg', nonPuzzle: true },
+        { id: 'B4-6', name: 'B4-6', group: 'B卷', file: '题目/B4-6.jpg', count: 0 },
         { id: 'B4八大山人', name: 'B4八大山人', group: 'B卷', file: '题目/B4八大山人.jpg' },
         { id: 'B5双重点阵', name: 'B5双重点阵', group: 'B卷', file: '题目/B5双重点阵.jpg' },
         { id: 'B6经典追求', name: 'B6经典追求', group: 'B卷', file: '题目/B6经典追求.jpg' },
-        { id: 'B7-9', name: 'B7-9', group: 'B卷', file: '题目/B7-9.jpg', nonPuzzle: true },
+        { id: 'B7-9', name: 'B7-9', group: 'B卷', file: '题目/B7-9.jpg', count: 0 },
         { id: 'B7来我身边', name: 'B7来我身边', group: 'B卷', file: '题目/B7来我身边.jpg' },
         { id: 'B8引力乱流', name: 'B8引力乱流', group: 'B卷', file: '题目/B8引力乱流.jpg' },
         { id: 'B9众星捧月', name: 'B9众星捧月', group: 'B卷', file: '题目/B9众星捧月.jpg' },
@@ -1050,7 +1152,7 @@ window.WC_DATA = {
         { id: 'C3四季回环', name: 'C3四季回环', group: 'C卷', file: '题目/C3四季回环.jpg' },
         { id: 'C4无彩世界', name: 'C4无彩世界', group: 'C卷', file: '题目/C4无彩世界.jpg' },
         { id: 'C5勇攀高峰-1', name: 'C5勇攀高峰-1', group: 'C卷', file: '题目/C5勇攀高峰-1.jpg' },
-        { id: 'C5勇攀高峰-2', name: 'C5勇攀高峰-2', group: 'C卷', file: '题目/C5勇攀高峰-2.jpg', nonPuzzle: true },
+        { id: 'C5勇攀高峰-2', name: 'C5勇攀高峰-2', group: 'C卷', file: '题目/C5勇攀高峰-2.jpg', count: 0 },
         { id: 'C6张灯结彩', name: 'C6张灯结彩', group: 'C卷', file: '题目/C6张灯结彩.jpg' }
       ]
     },
@@ -1219,6 +1321,91 @@ window.WC_DATA = {
         { id: 'H02-4', name: 'H02-4', group: 'H', file: '题目/H02-4.png' },
         { id: 'H02-5', name: 'H02-5', group: 'H', file: '题目/H02-5.png' },
         { id: 'H02', name: 'H02', group: 'H', file: '题目/H02.png' }
+      ]
+    },
+    {
+      id: 'wc8',
+      no: 8,
+      dir: 'wc8',
+      title: '第8届见联会',
+      short: '第8届',
+      date: '2021-10-04',
+      time: '晚',
+      duration: '限时 2 小时 20 分',
+      format: '限时图片做题并提交',
+      groupSuffix: '',
+      mechanismOrder: ['meta', 'symmetry', 'outlet', 'horn', 'tradestation', 'stamp', 'morse'],
+      facts: [
+        { k: '比赛时间', v: '2021-10-04 19:00–21:20（UTC+8）· 限时 2 小时 20 分' },
+        { k: '比赛形式', v: '限时图片做题并提交' }
+      ],
+      archive: {
+        url: 'https://github.com/xxuurruuii/Witcup-Archive/releases/download/wc8/wc8.zip',
+        label: '下载第8届原始资料包'
+      },
+      puzzles: [
+        { id: 'Meta-1', name: 'Meta 1', group: 'Meta', file: '题目/Meta/0001.jpg', count: 0 },
+        { id: 'Meta-2', name: 'Meta 2', group: 'Meta', file: '题目/Meta/0002.jpg', count: 4 },
+        { id: 'Meta-3', name: 'Meta 3', group: 'Meta', file: '题目/Meta/0003.jpg', count: 3 },
+        { id: 'Meta-4', name: 'Meta 4', group: 'Meta', file: '题目/Meta/0004.jpg' },
+
+        { id: '对称轴-0', name: '0', group: '对称轴', file: '题目/对称轴/0.png' },
+        { id: '对称轴-1', name: '1', group: '对称轴', file: '题目/对称轴/1.png' },
+        { id: '对称轴-2', name: '2', group: '对称轴', file: '题目/对称轴/2.png' },
+        { id: '对称轴-3', name: '3', group: '对称轴', file: '题目/对称轴/3.png' },
+        { id: '对称轴-4', name: '4', group: '对称轴', file: '题目/对称轴/4.png' },
+        { id: '对称轴-5', name: '5', group: '对称轴', file: '题目/对称轴/5.png' },
+        { id: '对称轴-6', name: '6', group: '对称轴', file: '题目/对称轴/6.png' },
+        { id: '对称轴-7', name: '7', group: '对称轴', file: '题目/对称轴/7.png' },
+        { id: '对称轴-8', name: '8', group: '对称轴', file: '题目/对称轴/8.png' },
+        { id: '对称轴-9', name: '9', group: '对称轴', file: '题目/对称轴/9.png' },
+
+        { id: '灌水-描述', name: '描述', group: '灌水', file: '题目/灌水/描述.png', count: 0 },
+        { id: '灌水-1', name: '1', group: '灌水', file: '题目/灌水/1.png' },
+        { id: '灌水-2', name: '2', group: '灌水', file: '题目/灌水/2.png' },
+        { id: '灌水-3', name: '3', group: '灌水', file: '题目/灌水/3.png' },
+        { id: '灌水-4', name: '4', group: '灌水', file: '题目/灌水/4.png' },
+        { id: '灌水-5', name: '5', group: '灌水', file: '题目/灌水/5.png' },
+        { id: '灌水-6', name: '6', group: '灌水', file: '题目/灌水/6.png' },
+        { id: '灌水-7', name: '7', group: '灌水', file: '题目/灌水/7.png' },
+        { id: '灌水-8', name: '8', group: '灌水', file: '题目/灌水/8.png' },
+
+        { id: '号角-图例', name: '图例', group: '号角', file: '题目/号角/图例.png', count: 0 },
+        { id: '号角-1_1', name: '1_1', group: '号角', file: '题目/号角/1_1.png' },
+        { id: '号角-1_2', name: '1_2', group: '号角', file: '题目/号角/1_2.png' },
+        { id: '号角-1_3', name: '1_3', group: '号角', file: '题目/号角/1_3.png' },
+        { id: '号角-1_4', name: '1_4', group: '号角', file: '题目/号角/1_4.png' },
+        { id: '号角-2_1', name: '2_1', group: '号角', file: '题目/号角/2_1.png' },
+        { id: '号角-3_1', name: '3_1', group: '号角', file: '题目/号角/3_1.png' },
+        { id: '号角-3_2', name: '3_2', group: '号角', file: '题目/号角/3_2.png' },
+        { id: '号角-4_1', name: '4_1', group: '号角', file: '题目/号角/4_1.png' },
+        { id: '号角-4_2', name: '4_2', group: '号角', file: '题目/号角/4_2.png' },
+
+        { id: '交易-规则', name: '规则', group: '交易', file: '题目/交易/规则.jpg', count: 0 },
+        { id: '交易-2分', name: '2分', group: '交易', file: '题目/交易/2分.jpg' },
+        { id: '交易-3分1', name: '3分1', group: '交易', file: '题目/交易/3分1.jpg' },
+        { id: '交易-3分2', name: '3分2', group: '交易', file: '题目/交易/3分2.jpg' },
+        { id: '交易-4分1', name: '4分1', group: '交易', file: '题目/交易/4分1.jpg' },
+        { id: '交易-4分2', name: '4分2', group: '交易', file: '题目/交易/4分2.jpg' },
+        { id: '交易-4分3', name: '4分3', group: '交易', file: '题目/交易/4分3.jpg' },
+
+        { id: '印章-1-3', name: '1-3', group: '印章', file: '题目/印章/1-3.jpg', count: 3 },
+        { id: '印章-4', name: '4', group: '印章', file: '题目/印章/4.jpg' },
+
+        { id: '电码-A1（0.5）', name: 'A1（0.5）', group: '电码', file: '题目/电码/A1（0.5）.png' },
+        { id: '电码-A1X（0.5）', name: 'A1X（0.5）', group: '电码', file: '题目/电码/A1X（0.5）.png' },
+        { id: '电码-A1Y（0.5）', name: 'A1Y（0.5）', group: '电码', file: '题目/电码/A1Y（0.5）.png' },
+        { id: '电码-A2（1）', name: 'A2（1）', group: '电码', file: '题目/电码/A2（1）.png' },
+        { id: '电码-A3（1）', name: 'A3（1）', group: '电码', file: '题目/电码/A3（1）.png' },
+        { id: '电码-A4（1）', name: 'A4（1）', group: '电码', file: '题目/电码/A4（1）.png' },
+        { id: '电码-A5（1）', name: 'A5（1）', group: '电码', file: '题目/电码/A5（1）.png' },
+        { id: '电码-A6（2）', name: 'A6（2）', group: '电码', file: '题目/电码/A6（2）.png' },
+        { id: '电码-A7（2）', name: 'A7（2）', group: '电码', file: '题目/电码/A7（2）.png' },
+        { id: '电码-A8（1.5）', name: 'A8（1.5）', group: '电码', file: '题目/电码/A8（1.5）.png' },
+        { id: '电码-A9（2）', name: 'A9（2）', group: '电码', file: '题目/电码/A9（2）.png' },
+        { id: '电码-A10（2）', name: 'A10（2）', group: '电码', file: '题目/电码/A10（2）.png' },
+        { id: '电码-A11（2）', name: 'A11（2）', group: '电码', file: '题目/电码/A11（2）.png' },
+        { id: '电码-沙滩脚印（3）', name: '沙滩脚印（3）', group: '电码', file: '题目/电码/沙滩脚印（3）.png' }
       ]
     }
   ]

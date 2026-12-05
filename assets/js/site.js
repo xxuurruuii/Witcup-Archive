@@ -32,13 +32,15 @@
       .replace(/'/g, '&#39;');
   }
 
-  /* nonPuzzle 标记的是规则说明等非题图：照样展示与作答，但不计入题量。 */
-  function isPuzzle(puzzle) {
-    return !puzzle.nonPuzzle;
+  /* 每个题图包含的题数：默认 1，规则说明/图例等图用 count: 0 表示不计入题量。 */
+  function puzzleCount(puzzle) {
+    return typeof puzzle.count === 'number' ? puzzle.count : 1;
   }
 
   function countPuzzles(season) {
-    return (season.puzzles || []).filter(isPuzzle).length;
+    return (season.puzzles || []).reduce(function (sum, puzzle) {
+      return sum + puzzleCount(puzzle);
+    }, 0);
   }
 
   function groupPuzzles(puzzles) {
@@ -273,7 +275,7 @@
         '<div class="puzzle-group">' +
           '<div class="group-label">' +
             '<span class="group-name">' + esc(group.name) + '</span>' +
-            '<span class="group-count">' + group.puzzles.filter(isPuzzle).length + ' 题</span>' +
+            '<span class="group-count">' + group.puzzles.reduce(function (sum, puzzle) { return sum + puzzleCount(puzzle); }, 0) + ' 题</span>' +
           '</div>' +
           '<div class="tiles">' + tiles + '</div>' +
         '</div>';

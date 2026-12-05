@@ -55,6 +55,8 @@
   var color = DEFAULT_COLOR;
   var brush = DEFAULT_BRUSH;
   var loadToken = 0;
+  var isLoading = false;
+  var loadMessageTimer = 0;
   var BRUSH_REFERENCE = 700;
   var ERASER_SCALE = 3.2;
   var MIN_BRUSH = Number(sizeInput.min) || 2;
@@ -235,7 +237,7 @@
   }
 
   function startStroke(event) {
-    if (!naturalW || !current || currentStroke) return;
+    if (!naturalW || !current || currentStroke || isLoading) return;
 
     var isMouse = event.pointerType === 'mouse';
     if (isMouse ? (event.button !== 0 && event.button !== 2) : event.button !== 0) return;
@@ -298,9 +300,11 @@
   function updateUI() {
     if (!current) return;
     nameEl.textContent = current.name;
-    var groupLabel = /(卷|组|部分|章)$/.test(current.group) || current.group === '压轴'
-      ? current.group
-      : current.group + ' 组';
+    var groupLabel = season.groupSuffix !== undefined
+      ? current.group + season.groupSuffix
+      : (/(卷|组|部分|章)$/.test(current.group) || current.group === '压轴'
+          ? current.group
+          : current.group + ' 组');
     progressEl.textContent = groupLabel + ' · ' + (groupIndex + 1) + ' / ' + groupPuzzles.length;
     document.title = current.name + ' · ' + season.title;
 
@@ -372,12 +376,11 @@
     if (!puzzle) return;
     loadToken += 1;
     var token = loadToken;
+    isLoading = true;
 
     current = puzzle;
     currentStroke = null;
     strokes = [];
-    naturalW = 0;
-    naturalH = 0;
     restoreTool(puzzle);
     groupPuzzles = season.puzzles.filter(function (item) {
       return item.group === puzzle.group;
@@ -387,17 +390,31 @@
     });
     if (groupIndex < 0) groupIndex = 0;
 
-    wrap.style.width = '';
-    wrap.style.height = '';
-    canvas.width = 1;
-    canvas.height = 1;
-    message.hidden = false;
-    message.textContent = '正在载入题目…';
+    /* 切换题目时保留上一张图的尺寸与画面，等新图解码完再一次性换成新尺寸，
+       否则 wrap 会先按新图的原始像素撑开（版面跳动、闪一下）。 */
+    var hasBoard = wrap.style.width !== '';
+    window.clearTimeout(loadMessageTimer);
+    if (!hasBoard) {
+      message.hidden = false;
+      message.textContent = '正在载入题目…';
+    } else {
+      loadMessageTimer = window.setTimeout(function () {
+        if (token !== loadToken) return;
+        message.hidden = false;
+        message.textContent = '正在载入题目…';
+      }, 260);
+    }
 
-    img.onload = function () {
+    /* 用离屏 Image 预解码，避免 img 提前按原始尺寸参与布局。 */
+    var loader = new Image();
+    var finish = function () {
+      window.clearTimeout(loadMessageTimer);
       if (token !== loadToken) return;
-      naturalW = img.naturalWidth;
-      naturalH = img.naturalHeight;
+      isLoading = false;
+      naturalW = loader.naturalWidth;
+      naturalH = loader.naturalHeight;
+      img.alt = '题目 ' + puzzle.name;
+      img.src = puzzle.file;
       canvas.width = naturalW;
       canvas.height = naturalH;
       strokes = readStrokes(puzzle);
@@ -407,15 +424,24 @@
       updateUI();
       preloadNeighbours();
     };
-
-    img.onerror = function () {
+    var fail = function () {
+      window.clearTimeout(loadMessageTimer);
       if (token !== loadToken) return;
+      isLoading = false;
       message.hidden = false;
       message.textContent = '题目图片加载失败：' + puzzle.file;
     };
 
-    img.alt = '题目 ' + puzzle.name;
-    img.src = puzzle.file;
+    loader.onload = function () {
+      if (token !== loadToken) return;
+      if (typeof loader.decode === 'function') {
+        loader.decode().then(finish, finish);
+      } else {
+        finish();
+      }
+    };
+    loader.onerror = fail;
+    loader.src = puzzle.file;
 
     updateUI();
     try {

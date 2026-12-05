@@ -1156,7 +1156,7 @@ h3 { font-size: 1.05rem; }
 @media (max-width: 900px) {
   .rules-grid { grid-template-columns: 1fr; }
   .mechanism-detail { grid-template-columns: 1fr; gap: 30px; }
-  .mechanism-figure { max-width: 280px; }
+  .mechanism-figure { max-width: 33.333%; }
   .hero { padding: 72px 0 56px; }
   .subnav { top: 60px; }
   .site-header .wrap { min-height: 60px; }
